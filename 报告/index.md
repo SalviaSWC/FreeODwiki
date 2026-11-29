@@ -92,3 +92,4 @@ description:
 - [MXiPr使用报告](./MXiPr使用报告.md)
 - [溺死于过去](./溺死于过去.md)
 - [7113+3MePCPy测试](./7113+3MePCPy测试.md)
+- [我联用了pcpy、pr和巴氯芬，并不觉得是goodtrip](./我联用了pcpy、pr和巴氯芬，并不觉得是goodtrip.md)
