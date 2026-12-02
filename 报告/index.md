@@ -4,7 +4,9 @@ description:
 ---
 
 <!-- 操你妈爱德华你知道Markdown要怎么换行吗？一个个报告全都连在一起要我帮你打Enter吗？ -->
+
 <!-- 老子用的网页端解析器和你他妈的github解析器不一样，以后在前面加-前缀好了  -->
+
 <!-- 以后用<br> 好了 ——SalviaSWC-->
 
 # 报告
@@ -14,6 +16,7 @@ description:
 先人的经验让我们走到了这里，我们也该留下些什么让后来者安好
 
 ## 其他来源报告
+
 <!-- 
 <details markdown="span">
     <summary>
@@ -93,3 +96,4 @@ description:
 - [溺死于过去](./溺死于过去.md)
 - [7113+3MePCPy测试](./7113+3MePCPy测试.md)
 - [我联用了pcpy、pr和巴氯芬，并不觉得是goodtrip](./我联用了pcpy、pr和巴氯芬，并不觉得是goodtrip.md)
+- [鬼知道为什么没有多少效果也许是因为我没喝西柚汁的，300mg dxm](./20260712_300mg_dxm.md)
