@@ -97,3 +97,4 @@ description:
 - [7113+3MePCPy测试](./7113+3MePCPy测试.md)
 - [我联用了pcpy、pr和巴氯芬，并不觉得是goodtrip](./我联用了pcpy、pr和巴氯芬，并不觉得是goodtrip.md)
 - [鬼知道为什么没有多少效果也许是因为我没喝西柚汁的，300mg dxm](./20260712_300mg_dxm.md)
+- [鬼知道为什么没药效的，10mg IHCH-7113](./20261206_10mg_7113.md)
