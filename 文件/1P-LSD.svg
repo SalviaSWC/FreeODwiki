@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" ?><svg viewBox="60 46 157 240"
+    version="1.1" xmlns="http://www.w3.org/2000/svg" >
+<g fill="none" stroke-linecap="square" font-style="normal" >
+<g font-family="Sans Serif" font-size="12px"><text x="185.7356" y="94.2116" fill="#000000">O</text></g>
+<g font-family="Sans Serif" font-size="12px"><text x="165.1509" y="154.2152" fill="#000000">H</text></g>
+<g font-family="Sans Serif" font-size="12px"><text x="110.632" y="278.1397" fill="#000000">O</text></g>
+<g font-family="Sans Serif" font-size="12px"><text x="110.8742" y="236.5797" fill="#000000">N</text></g>
+<g font-family="Sans Serif" font-size="12px"><text x="185.9829" y="166.2125" fill="#000000">N</text></g>
+<g font-family="Sans Serif" font-size="12px"><text x="144.4178" y="94.2116" fill="#000000">N</text></g>
+<line x1="120.8742" y1="232.0797" x2="138.8742" y2="232.0797" stroke-width="1.2" stroke="#000000" />
+<line x1="110.5431" y1="239.5797" x2="102.8742" y2="252.8597" stroke-width="1.2" stroke="#000000" />
+<line x1="102.8742" y1="252.8597" x2="78.8742" y2="252.8597" stroke-width="1.2" stroke="#000000" />
+<line x1="148.4178" y1="82.2116" x2="148.4178" y2="65.7116" stroke-width="1.2" stroke="#000000" />
+<line x1="148.4127" y1="137.7143" x2="148.4127" y2="161.7161" stroke-width="1.2" stroke="#000000" />
+<line x1="154.4127" y1="140.7145" x2="154.4127" y2="158.7158" stroke-width="1.2" stroke="#000000" />
+<line x1="148.4127" y1="161.7161" x2="169.1978" y2="173.7152" stroke-width="1.2" stroke="#000000" />
+<line x1="195.9829" y1="165.1774" x2="210.7629" y2="173.7125" stroke-width="1.2" stroke="#000000" />
+<line x1="170.6981" y1="104.3095" x2="185.2359" y2="95.9143" stroke-width="1.2" stroke="#000000" />
+<line x1="167.6976" y1="99.1137" x2="182.2354" y2="90.7184" stroke-width="1.2" stroke="#000000" />
+<line x1="148.4127" y1="161.7161" x2="127.6276" y2="173.7152" stroke-width="1.2" stroke="#000000" />
+<line x1="106.8424" y1="161.716" x2="86.0573" y2="173.7152" stroke-width="1.2" stroke="#000000" />
+<polygon points="169.1978,125.7116 166.1978,101.7116 172.1978,101.7116" stroke-width="1" stroke="#000000" fill="#000000" />
+<polygon points="169.1978,173.7152 166.1978,157.2152 172.1978,157.2152" stroke-width="1" stroke="#000000" fill="#000000" />
+<line x1="106.8424" y1="161.716" x2="127.6276" y2="173.7152" stroke-width="1.2" stroke="#000000" />
+<line x1="106.4408" y1="168.4122" x2="122.0296" y2="177.4116" stroke-width="1.2" stroke="#000000" />
+<line x1="169.1978" y1="101.7116" x2="154.4178" y2="93.1765" stroke-width="1.2" stroke="#000000" />
+<line x1="127.6276" y1="173.7152" x2="127.6276" y2="197.7134" stroke-width="1.2" stroke="#000000" />
+<line x1="78.8742" y1="252.8597" x2="66.8742" y2="273.6397" stroke-width="1.2" stroke="#000000" />
+<line x1="100.2762" y1="254.36" x2="107.9451" y2="267.64" stroke-width="1.2" stroke="#000000" />
+<line x1="105.4721" y1="251.3595" x2="113.141" y2="264.6395" stroke-width="1.2" stroke="#000000" />
+<line x1="142.4178" y1="93.1765" x2="127.6378" y2="101.7116" stroke-width="1.2" stroke="#000000" />
+<line x1="127.6276" y1="197.7134" x2="106.8424" y2="209.7124" stroke-width="1.2" stroke="#000000" />
+<line x1="122.0297" y1="194.017" x2="106.4408" y2="203.0163" stroke-width="1.2" stroke="#000000" />
+<line x1="86.0573" y1="197.7134" x2="106.8424" y2="209.7124" stroke-width="1.2" stroke="#000000" />
+<line x1="169.1978" y1="197.7134" x2="148.4127" y2="209.7125" stroke-width="1.2" stroke="#000000" />
+<line x1="189.9829" y1="137.7107" x2="189.9829" y2="154.2125" stroke-width="1.2" stroke="#000000" />
+<line x1="127.6378" y1="101.7116" x2="106.8578" y2="89.7116" stroke-width="1.2" stroke="#000000" />
+<line x1="127.6276" y1="197.7134" x2="148.4127" y2="209.7125" stroke-width="1.2" stroke="#000000" />
+<line x1="86.0573" y1="173.7152" x2="86.0573" y2="197.7134" stroke-width="1.2" stroke="#000000" />
+<line x1="92.0573" y1="176.715" x2="92.0573" y2="194.7136" stroke-width="1.2" stroke="#000000" />
+<line x1="106.8424" y1="209.7124" x2="112.181" y2="224.5797" stroke-width="1.2" stroke="#000000" />
+<line x1="169.1978" y1="173.7152" x2="169.1978" y2="197.7134" stroke-width="1.2" stroke="#000000" />
+<line x1="138.8742" y1="232.0797" x2="148.4127" y2="209.7125" stroke-width="1.2" stroke="#000000" />
+<line x1="134.5474" y1="226.9302" x2="141.7013" y2="210.1548" stroke-width="1.2" stroke="#000000" />
+<line x1="169.1978" y1="173.7152" x2="183.9829" y2="165.1773" stroke-width="1.2" stroke="#000000" />
+<line x1="148.4178" y1="65.7116" x2="127.6378" y2="53.7116" stroke-width="1.2" stroke="#000000" />
+<line x1="148.4127" y1="137.7143" x2="169.1978" y2="125.7116" stroke-width="1.2" stroke="#000000" />
+<line x1="169.1978" y1="125.7116" x2="189.9829" y2="137.7107" stroke-width="1.2" stroke="#000000" />
+</g>
+<ccdx version="1.1" page_size="594.72,841.68">
+  <page>
+    <molecule>
+      <atom symbol="C" pos="106.8571,116.4356" id="13"/>
+      <atom symbol="C" pos="91.8919,125.0749" id="15"/>
+      <atom symbol="C" pos="91.8919,142.3536" id="9"/>
+      <atom symbol="C" pos="106.8571,150.993" id="21"/>
+      <atom symbol="C" pos="121.8224,125.0749" id="18"/>
+      <atom symbol="C" pos="121.8224,142.3536" id="20"/>
+      <atom symbol="C" pos="76.9265,116.4355" id="26"/>
+      <atom symbol="C" pos="61.9612,125.0749" id="27"/>
+      <atom symbol="C" pos="61.9612,142.3536" id="14"/>
+      <atom symbol="C" pos="76.9265,150.993" id="10"/>
+      <atom symbol="N" pos="82.7094,167.0974" id="1"/>
+      <atom symbol="C" pos="99.9894,167.0974" id="3"/>
+      <atom symbol="C" pos="106.8571,99.1543" id="12"/>
+      <atom symbol="N" pos="136.7877,116.433" id="16"/>
+      <atom symbol="C" pos="121.8224,90.5124" id="22"/>
+      <atom symbol="C" pos="136.7877,99.1517" id="19"/>
+      <atom symbol="C" pos="74.0694,182.059" id="2"/>
+      <atom symbol="C" pos="56.7894,182.059" id="4"/>
+      <atom symbol="C" pos="48.1494,197.0206" id="5"/>
+      <atom symbol="O" pos="82.7094,197.0206" id="8"/>
+      <atom symbol="H" pos="121.8224,107.7949" id="28"/>
+      <atom symbol="C" pos="151.7493,125.073" id="17"/>
+      <atom symbol="C" pos="121.8224,73.2324" id="23"/>
+      <atom symbol="O" pos="136.784,64.5924" id="24"/>
+      <atom symbol="N" pos="106.8608,64.5924" id="6"/>
+      <atom symbol="C" pos="106.8608,47.3124" id="7"/>
+      <atom symbol="C" pos="91.8992,38.6724" id="29"/>
+      <atom symbol="C" pos="91.8992,73.2324" id="11"/>
+      <atom symbol="C" pos="76.9376,64.5924" id="25"/>
+      <bond atoms="1 2"/>
+      <bond atoms="1 3"/>
+      <bond atoms="4 5"/>
+      <bond atoms="6 7"/>
+      <bond atoms="2 4"/>
+      <bond type="2" atoms="2 8"/>
+      <bond type="2" atoms="9 10"/>
+      <bond atoms="6 11"/>
+      <bond type="2" atoms="12 13"/>
+      <bond atoms="14 10"/>
+      <bond atoms="13 15"/>
+      <bond atoms="16 17"/>
+      <bond atoms="13 18"/>
+      <bond atoms="19 16"/>
+      <bond atoms="20 21"/>
+      <bond atoms="22 19"/>
+      <bond type="2" atoms="23 24"/>
+      <bond atoms="11 25"/>
+      <bond atoms="10 1"/>
+      <bond atoms="9 21"/>
+      <bond atoms="26 27"/>
+      <bond type="2" atoms="27 14"/>
+      <bond atoms="18 20"/>
+      <bond type="sw" atoms="22 23"/>
+      <bond type="sw" atoms="18 28"/>
+      <bond atoms="18 16"/>
+      <bond type="2" atoms="3 21"/>
+      <bond type="2" atoms="26 15"/>
+      <bond atoms="7 29"/>
+      <bond atoms="12 22"/>
+      <bond atoms="23 6"/>
+      <bond atoms="15 9"/>
+    </molecule>
+  </page>
+</ccdx>
+</svg>
