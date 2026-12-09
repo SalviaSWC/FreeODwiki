@@ -53,3 +53,9 @@ a.footnote-ref {
 .off-glb {
     background: var(--md-default-bg-color);
 }
+
+/* 深色主题下反转结构式色彩 */
+
+[data-md-color-scheme="slate"] .formulae {
+    filter: invert(1);
+}
