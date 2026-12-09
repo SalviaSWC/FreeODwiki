@@ -6,7 +6,7 @@
 
 | 1V-LSD | |
 | --- | --- |
-| [![](/文件/1V-LSD.svg)](/文件/1V-LSD.svg) | |
+| <img src="/文件/1V-LSD.svg" class="formulae" alt="1V-LSD"> | |
 | **化学命名** | |
 | 常用名 | *1V-LSD, Valerie* |
 | 取代名称 | *1-戊酰基-d-麦角酸二乙酰胺* |
