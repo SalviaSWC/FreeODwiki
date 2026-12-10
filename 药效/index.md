@@ -20,9 +20,9 @@ description:
 
 这个索引的内容主要来源于[我们的贡献者](/CONTRIBUTING.md)的集体经验和分析、从互联网收集的各种轶事报告，以及（只要有可能）已发表的科学文献。你可以在我们的[体验索引](/报告/index.md)中找到这些报告的精选存档呢。
 
-### Psychedex 效果（已本地化）
+### Psychedex 效果索引
 
-以下条目来自 Psychedex 效果索引，按官网分类整理。
+以下条目来自 Psychedex 效果索引，按 Psychedex 效果索引分类整理。
 
 #### 感知（perception）
 
