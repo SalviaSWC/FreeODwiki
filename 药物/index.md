@@ -58,8 +58,8 @@ description: 药物快速索引
 
 |     | 药物 |
 | --- | --- |
-| ◆   | <ruby>[氧化亚氮](氧化亚氮.md)<rt>笑气</ruby>🎈、<mark>[_美金刚_](美金刚.md)</mark>🧠、<mark>[_金刚烷胺_](金刚烷胺.md)🔷</mark> |
-| ◆◆  | <mark>[_右美沙芬_](右美沙芬.md)</mark>🤯、<ruby>[氯胺酮](氯胺酮.md)<rt>K粉</ruby>🐴                                                                                                    |
+| ◆   |  <mark>[_右美沙芬_](右美沙芬.md)</mark>🤯、<ruby>[氧化亚氮](氧化亚氮.md)<rt>笑气</ruby>🎈、<mark>[_美金刚_](美金刚.md)</mark>🧠、<mark>[_金刚烷胺_](金刚烷胺.md)🔷</mark> |
+| ◆◆  |<ruby>[氯胺酮](氯胺酮.md)<rt>K粉</ruby>🐴                                                                                                    |
 | ◆◆◆ | <ruby>[_3-MeO-PCE_](3-MeO-PCE.md)<rt>月尘</ruby>🧊、<ruby>[PCP](PCP.md)<rt>天使尘</ruby>🦄、替来他明                                             |
 
 ### [谵妄剂](../文档/药物分类/谵妄剂.md) ![](../文件/Spider.png)
