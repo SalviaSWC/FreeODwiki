@@ -75,7 +75,9 @@ description: 出一份力为我们FreeODwiki做出贡献吧，我们欢迎你来
 
 待补充...
 
-### [药物文档模板](./个人文件夹/KurosakiShino/drugTemplate.md)
+### [药物文档模板](../文档/drugTemplate.md)
+
+### [药效文档模板](../文档/effectTemplate.md)
 
 <!--
 ### 文件夹的使用规范
