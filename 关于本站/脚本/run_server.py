@@ -1,3 +1,4 @@
+import json
 import os
 import re
 import shutil
@@ -15,10 +16,19 @@ site_name: FreeODwiki——可自由编辑的开源Overdose百科
 site_url: https://freeodwiki.org
 site_author: FreeODwiki贡献者们
 site_description: FreeODwiki是一个开源项目，旨在让每一位ODer都能有效地获取和分享有关Overdose和精神活性物质的信息，并在减少上述事物对ODer造成的伤害的同时，为上述事物提供一个独特的视角。  # 站点描述
-docs_dir: .\src  # 你的 Markdown 文件夹路径（相对路径或绝对路径）
-site_dir: .\site
+docs_dir: src  # 你的 Markdown 文件夹路径（相对路径或绝对路径）
+site_dir: site
 
 use_directory_urls: false
+
+validation:
+  nav:
+    omitted_files: ignore
+  links:
+    not_found: ignore
+    anchors: ignore
+    absolute_links: ignore
+    unrecognized_links: ignore
 
 repo_name: SalviaSWC/FreeODwiki
 repo_url: https://github.com/SalviaSWC/FreeODwiki
@@ -166,30 +176,25 @@ def convert_file(p: Path):
     p.write_text(text, encoding="utf-8")
     return True, enc
 
-def convert_non_utf8_files():
+def convert_non_utf8_files(root_dir: Path = ROOT):
     # backup_root = ROOT / BACKUP_DIR_NAME
-    md_files = list(ROOT.rglob("*.md"))
+    md_files = [p for p in root_dir.rglob("*.md") if ".git" not in p.parts]
     converted = []
     for p in md_files:
         changed, enc = convert_file(p)
         if changed:
             converted.append((str(p), enc))
-    # print(f"Converted {len(converted)} files. Examples:")
-    # for i, (f, e) in enumerate(converted[:20], 1):
-    #     print(f"{i}. {f}  (from: {e})")
     if converted:
-        # print(f"\nBackups are in: {backup_root}")
-        pass
+        print(f"Converted {len(converted)} non-UTF-8 .md files to UTF-8.")
     else:
         print("No non-UTF-8 .md files found.")
-if __name__ == '__main__':
-    convert_non_utf8_files()
+
 
 # ── 辅助函数 ──
 def remove_readonly(func, path, exc_info):
     """当遇到权限问题时，去掉只读属性再重试"""
-    # 只处理真正的权限拒绝错误 (WinError 5)
-    if isinstance(exc_info, PermissionError) and exc_info.winerror == 5:
+    err = exc_info[1] if isinstance(exc_info, tuple) else exc_info
+    if isinstance(err, PermissionError):
         try:
             # 去掉只读属性（给写权限）
             os.chmod(path, stat.S_IWRITE)
@@ -199,7 +204,58 @@ def remove_readonly(func, path, exc_info):
         except Exception:
             pass
     # 如果不是权限问题，或者改权限也失败，就抛出原错误
-    raise exc_info
+    raise err
+
+
+def rmtree_safe(path: Path):
+    """兼容 Python 3.12+ 与旧版本的跨平台目录清理"""
+    if sys.version_info >= (3, 12):
+        shutil.rmtree(path, onexc=remove_readonly)
+    else:
+        shutil.rmtree(path, onerror=remove_readonly)
+
+
+DEFAULT_EXCLUDED_TOP_LEVEL = {
+    ".git",
+    ".github",
+    ".gitignore",
+    ".venv",
+    "venv",
+    "_pages_build",
+    "build_pages.py",
+    "requirements-pages.txt",
+}
+
+DEFAULT_EXCLUDED_REL_PATHS = {
+    # 超过 Cloudflare Pages 单文件 25 MiB 限制的 LaTeX 源码与 PDF，以及合并/提示词草稿（.nav.yml 中均已忽略）
+    Path("文档") / "药物使用者圣经" / "tex",
+    Path("文档") / "药物使用者圣经" / "combined.md",
+    Path("文档") / "药物使用者圣经" / "prompt.md",
+}
+
+
+def make_copy_ignore(source_path: Path, target_path: Path):
+    source_resolved = source_path.resolve()
+    target_resolved = target_path.resolve()
+    excluded_abs = {(source_resolved / rel).resolve() for rel in DEFAULT_EXCLUDED_REL_PATHS}
+
+    def _ignore(current_dir: str, names: list[str]) -> set[str]:
+        current_path = Path(current_dir).resolve()
+        ignored: set[str] = set()
+        for name in names:
+            if name == "__pycache__":
+                ignored.add(name)
+                continue
+            child = (current_path / name).resolve()
+            if current_path == source_resolved and name in DEFAULT_EXCLUDED_TOP_LEVEL:
+                ignored.add(name)
+                continue
+            if child == target_resolved or child in excluded_abs:
+                ignored.add(name)
+                continue
+        return ignored
+
+    return _ignore
 
 
 def is_external(link: str) -> bool:
@@ -354,26 +410,29 @@ def build_mkdocs(target_dir: str, dirty=False, capture_output=True):
     )
     if result.returncode != 0:
         print(f"mkdocs build 失败({result.returncode})：")
-        print(result.stderr)
+        if result.stdout:
+            print(result.stdout)
+        if result.stderr:
+            print(result.stderr)
         return False
     else:
         print("mkdocs build 成功")
         return True
 
 
-def install_dependencies(skip=False):
+def install_dependencies(skip=False, requirements_path: Path | None = None):
     if skip:
         print("...依赖安装已被跳过")
         return True
 
-    requirements_path = ROOT / "requirements.txt"
-    if not requirements_path.exists():
-        print(f"错误：找不到依赖文件：{requirements_path}")
+    req_path = requirements_path or (ROOT / "requirements.txt")
+    if not req_path.exists():
+        print(f"错误：找不到依赖文件：{req_path}")
         return False
 
-    print(f"检查并安装依赖：{requirements_path}")
+    print(f"检查并安装依赖：{req_path}")
     result = subprocess.run(
-        [sys.executable, "-m", "pip", "install", "-r", str(requirements_path)]
+        [sys.executable, "-m", "pip", "install", "-r", str(req_path)]
     )
     if result.returncode != 0:
         print("依赖安装失败，请检查网络连接和 Python 环境。")
@@ -393,8 +452,114 @@ def start_server(target_dir: str):
     print("按 Ctrl+C 停止服务器")
     os.chdir(site_path)
     subprocess.run(
-        [sys.executable, "-m", "http.server", "8000"], cwd=target_dir + r"\site"
+        [sys.executable, "-m", "http.server", "8000"], cwd=str(site_path)
     )
+
+
+def compact_search_index(site_dir: Path) -> None:
+    """将 MkDocs 生成的 search_index.json 转为 UTF-8 原生编码（去掉 \\uXXXX 转义），大幅减小体积以符合 Cloudflare Pages 单文件 25 MiB 上限。"""
+    index_path = site_dir / "search" / "search_index.json"
+    if not index_path.exists():
+        return
+    before = index_path.stat().st_size
+    data = json.loads(index_path.read_text(encoding="utf-8"))
+    compacted = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    index_path.write_text(compacted, encoding="utf-8")
+    after = index_path.stat().st_size
+    print(
+        f"已优化 search_index.json：{before / 1048576:.2f} MiB -> {after / 1048576:.2f} MiB"
+    )
+
+
+def render_mkdocs_yml(site_url: str | None = None) -> str:
+    if not site_url:
+        return MKDOCS_YML
+    return re.sub(
+        r"^site_url:\s*.*$",
+        f"site_url: {site_url.rstrip('/')}",
+        MKDOCS_YML,
+        count=1,
+        flags=re.MULTILINE,
+    )
+
+
+def build_site(
+    source_dir: str | Path = ROOT,
+    target_dir: str | Path = r"D:\servers\freeodwiki",
+    *,
+    debug: bool = False,
+    capture_output: bool = True,
+    skip_install: bool = False,
+    requirements_path: Path | None = None,
+    site_url: str | None = None,
+    interactive: bool = True,
+) -> Path:
+    if not install_dependencies(skip_install, requirements_path=requirements_path):
+        sys.exit(3)
+
+    source_path = Path(source_dir).resolve()
+    target_path = Path(target_dir).resolve()
+    target_src_dir = target_path / "src"
+    target_path.mkdir(parents=True, exist_ok=True)
+
+    if interactive:
+        convert_non_utf8_files(source_path)
+
+    with open(target_path / "mkdocs.yml", mode="w", encoding="utf-8") as f:
+        f.write(render_mkdocs_yml(site_url))
+
+    if target_src_dir.exists():
+        rmtree_safe(target_src_dir)
+        print("已清空目标目录")
+
+    # 步骤2：重新创建空的目录
+    target_src_dir.mkdir(parents=True)
+
+    # 步骤3：把源目录完整复制过去（排除 .git、构建目录与超限目录）
+    shutil.copytree(
+        source_path,
+        target_src_dir,
+        dirs_exist_ok=True,
+        ignore=make_copy_ignore(source_path, target_path),
+    )
+
+    print("复制完成！")
+    print(f"源：{source_path}")
+    print(f"目标：{target_src_dir}")
+    print()
+
+    if not interactive:
+        convert_non_utf8_files(target_src_dir)
+
+    prev_cwd = Path.cwd()
+    os.chdir(target_path)
+    try:
+        print("=== MkDocs 死链接自动清理 + 构建 + 预览工具 ===")
+        if debug:
+            print("...预处理已被跳过")
+        else:
+            if not process_src_folder(target_src_dir, str(target_path)):
+                if not interactive or (
+                    input("\n预处理出现问题，是否继续 build？(y/n): ")
+                    .lower()
+                    .startswith("n")
+                ):
+                    sys.exit(1)
+
+        print()
+        if not build_mkdocs(str(target_path), debug, capture_output):
+            if not interactive or (
+                input("\nmkdocs build 失败，是否仍要启动服务器？(y/n): ")
+                .lower()
+                .startswith("n")
+            ):
+                sys.exit(2)
+    finally:
+        os.chdir(prev_cwd)
+
+    site_dir = target_path / "site"
+    compact_search_index(site_dir)
+    return site_dir
 
 
 def main():
@@ -405,6 +570,10 @@ def main():
         target_dir: str
         debug: bool
         capture_output: bool
+        skip_install: bool
+        build_only: bool
+        requirements: str | None
+        site_url: str | None
 
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -437,64 +606,37 @@ def main():
         action="store_true",
         help="跳过依赖检查和安装。",
     )
+    parser.add_argument(
+        "--build-only",
+        action="store_true",
+        help="仅构建静态站点到 <target_dir>/site，不启动本地服务器（适用于 CI / Cloudflare Pages）。",
+    )
+    parser.add_argument(
+        "--requirements",
+        default=None,
+        help="自定义依赖文件路径（默认使用根目录 requirements.txt）。",
+    )
+    parser.add_argument(
+        "--site-url",
+        default=None,
+        help="覆盖 mkdocs.yml 中的 site_url。",
+    )
     args = parser.parse_args(namespace=Args)
-    if not install_dependencies(args.skip_install):
-        sys.exit(3)
 
-    source_dir = args.source_dir
-    target_dir = args.target_dir
-    target_path = Path(target_dir)
-    target_src_dir = target_path / "src"
-    target_path.mkdir(parents=True, exist_ok=True)
-
-    with open(target_path / "mkdocs.yml", mode="w", encoding="utf-8") as f:
-        f.write(MKDOCS_YML)
-
-    if target_src_dir.exists():
-        shutil.rmtree(target_src_dir, onerror=remove_readonly)
-        print("已清空目标目录")
-
-    # 步骤2：重新创建空的目录
-    target_src_dir.mkdir(parents=True)
-
-    # 步骤3：把源目录完整复制过去
-    shutil.copytree(
-        source_dir,
-        target_src_dir,
-        dirs_exist_ok=True,
-        ignore=shutil.ignore_patterns(".git"),
+    req_path = Path(args.requirements) if args.requirements else None
+    build_site(
+        source_dir=args.source_dir,
+        target_dir=args.target_dir,
+        debug=args.debug,
+        capture_output=args.capture_output,
+        skip_install=args.skip_install,
+        requirements_path=req_path,
+        site_url=args.site_url,
+        interactive=not args.build_only,
     )
 
-    print("复制完成！")
-    print(f"源：{source_dir}")
-    print(f"目标：{target_src_dir}")
-    print()
-
-    os.chdir(target_path)
-
-    print("=== MkDocs 死链接自动清理 + 构建 + 预览工具 ===")
-    if args.debug:
-        print("...预处理已被跳过")
-    else:
-        src_path = Path(target_src_dir)
-        if not process_src_folder(src_path, target_dir):
-            if (
-                input("\n预处理出现问题，是否继续 build？(y/n): ")
-                .lower()
-                .startswith("n")
-            ):
-                sys.exit(1)
-
-    print()
-    if not build_mkdocs(target_dir, args.debug, args.capture_output):
-        if (
-            input("\nmkdocs build 失败，是否仍要启动服务器？(y/n): ")
-            .lower()
-            .startswith("n")
-        ):
-            sys.exit(2)
-
-    start_server(target_dir)
+    if not args.build_only:
+        start_server(args.target_dir)
 
 
 if __name__ == "__main__":

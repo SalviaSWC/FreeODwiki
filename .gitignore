@@ -9,3 +9,6 @@ Thumbs.db
 
 # __pycache__
 **/__pycache__/
+
+# Cloudflare Pages 本地构建目录
+_pages_build/
