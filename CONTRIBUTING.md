@@ -96,7 +96,8 @@ description: 出一份力为我们FreeODwiki做出贡献吧，我们欢迎你来
 以下给出了FOW在Github上的协作规范
 
 - 如果想要，你可以直接在Issue里申请合作者权限哦
-- 有合作者权限的人可以直接在main分支中commit，无需pr
+<!-- - 有合作者权限的人可以直接在main分支中commit，无需pr -->
+- 具有collaborator权限的人，可以创建新分支，添加修改，push至远端，后在github中将新分支提交pr，经过ci/cd检查后，合并入main
 
 ---
 
