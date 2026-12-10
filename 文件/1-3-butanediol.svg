@@ -1,0 +1,23 @@
+<svg id="1-3-butanediol" xmlns="http://www.w3.org/2000/svg" version="1.1" width="200px" height="200px" viewBox="0 0 200 200">
+  <style> #1-3-butanediol text {font-family: sans-serif;} #1-3-butanediol { pointer-events:none; } #1-3-butanediol .event  { pointer-events:all; } #1-3-butanediol line { stroke-linecap:round; } #1-3-butanediol polygon { stroke-linejoin:round; } </style>
+  <text x="52.98" y="122.67" stroke="none" font-size="14" fill="rgb(255,13,13)">O</text>
+  <text x="42.88" y="122.67" stroke="none" font-size="14" fill="rgb(255,13,13)">H</text>
+  <text x="115.34" y="86.67" stroke="none" font-size="14" fill="rgb(255,13,13)">O</text>
+  <text x="126.23" y="86.67" stroke="none" font-size="14" fill="rgb(255,13,13)">H</text>
+  <line x1="141.57" y1="118" x2="120.78" y2="106" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="120.78" y1="106" x2="100" y2="118" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="100" y1="118" x2="79.22" y2="106" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="79.22" y1="106" x2="64.88" y2="114.28" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line x1="120.78" y1="106" x2="120.78" y2="89" stroke="rgb(0,0,0)" stroke-width="1.44" />
+  <line id="1-3-butanediol:Bond:0" class="event" x1="141.57" y1="118" x2="120.78" y2="106" stroke-width="8" opacity="0" />
+  <line id="1-3-butanediol:Bond:1" class="event" x1="120.78" y1="106" x2="100" y2="118" stroke-width="8" opacity="0" />
+  <line id="1-3-butanediol:Bond:2" class="event" x1="100" y1="118" x2="79.22" y2="106" stroke-width="8" opacity="0" />
+  <line id="1-3-butanediol:Bond:3" class="event" x1="79.22" y1="106" x2="58.43" y2="118" stroke-width="8" opacity="0" />
+  <line id="1-3-butanediol:Bond:4" class="event" x1="120.78" y1="106" x2="120.78" y2="82" stroke-width="8" opacity="0" />
+  <circle id="1-3-butanediol:Atom:0" class="event" cx="141.57" cy="118" r="8" opacity="0" />
+  <circle id="1-3-butanediol:Atom:1" class="event" cx="120.78" cy="106" r="8" opacity="0" />
+  <circle id="1-3-butanediol:Atom:2" class="event" cx="100" cy="118" r="8" opacity="0" />
+  <circle id="1-3-butanediol:Atom:3" class="event" cx="79.22" cy="106" r="8" opacity="0" />
+  <circle id="1-3-butanediol:Atom:4" class="event" cx="58.43" cy="118" r="8" opacity="0" />
+  <circle id="1-3-butanediol:Atom:5" class="event" cx="120.78" cy="82" r="8" opacity="0" />
+</svg>
