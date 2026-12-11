@@ -99,3 +99,4 @@ description:
 - [鬼知道为什么没有多少效果也许是因为我没喝西柚汁的，300mg dxm](./20260712_300mg_dxm.md)
 - [鬼知道为什么没药效的，10mg IHCH-7113](./20261206_10mg_7113.md)
 - [有一点药效但不多的，15mg 3,4-MD-PCPy](./20261210_15mg_3,4-MD-PCPy.md)
+- [20261211_Memantine150mg_Alp2.8mg_Caffeine100mg](./20261211_Memantine150mg_Alp2.8mg_Caffeine100mg.md)
