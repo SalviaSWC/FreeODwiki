@@ -17,7 +17,7 @@ description: 在这里所有od知识都是自由开源编辑的，你可以来�
 
 FreeODwiki是一个开源项目，旨在提供有关od和精神活性物质的信息，并减少上述事物造成的伤害。如果发现有错误，欢迎大家联系我们指正或自行[通过 Github 编辑](CONTRIBUTING.md)。
 
-点此前往 [freeodwiki.org](https://freeodwiki.org/)——FreeODwiki 网络站点。（该网站内置了一个站内搜索插件，大小约为 20MB 左右，请注意流量消耗！）
+点此前往 [freeodwiki.org](https://freeodwiki.org/)——FreeODwiki 网络站点。（站内搜索已升级为 Pagefind 按需分片加载，无需一次性下载大体积索引！）
 
 点此前往 [GitHub 源站点](https://github.com/SalviaSWC/FreeODwiki)，我们的源仓库，无需VPN即可访问。欢迎大家编辑条目和star哦！
 

@@ -54,6 +54,55 @@ a.footnote-ref {
     background: var(--md-default-bg-color);
 }
 
+/* Pagefind 分片搜索附加样式（复用 Material 主题色彩变量，自适应明暗模式） */
+
+.pf-search-path {
+    color: var(--md-default-fg-color--lighter);
+    font-size: 0.58rem;
+    margin: -0.3rem 0 0.25rem !important;
+}
+
+.pf-sub-result .md-search-result__article {
+    padding-top: 0.1rem;
+    padding-bottom: 0.1rem;
+}
+
+.pf-search-more-item {
+    padding: 0.4rem 0.8rem;
+}
+
+@media screen and (min-width: 60em) {
+    .pf-search-more-item {
+        padding-left: 2.2rem;
+    }
+}
+
+.pf-search-more-btn {
+    background: transparent;
+    border: 1px solid var(--md-default-fg-color--lightest);
+    border-radius: 0.15rem;
+    color: var(--md-typeset-a-color);
+    cursor: pointer;
+    font-size: 0.68rem;
+    padding: 0.45rem 0.8rem;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    width: 100%;
+}
+
+.pf-search-more-btn:hover,
+.pf-search-more-btn:focus {
+    background-color: var(--md-accent-fg-color--transparent);
+    border-color: var(--md-accent-fg-color);
+    color: var(--md-accent-fg-color);
+    outline: none;
+}
+
+.pf-search-more-btn:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+
 /* 深色主题下反转结构式色彩 */
 
 [data-md-color-scheme="slate"] .formulae {

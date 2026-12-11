@@ -79,6 +79,9 @@ def verify_pages_limits(site_dir: Path) -> None:
         )
         errors.append(f"以下文件超过 Cloudflare Pages 单文件 25 MiB 上限: {details}")
 
+    if not (site_dir / "pagefind" / "pagefind.js").exists():
+        errors.append("缺少 Pagefind 搜索索引入口文件 pagefind/pagefind.js。")
+
     if errors:
         for err in errors:
             print(f"[错误] {err}", file=sys.stderr)

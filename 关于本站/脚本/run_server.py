@@ -1,4 +1,3 @@
-import json
 import os
 import re
 import shutil
@@ -40,11 +39,11 @@ extra_css:
 
 extra_javascript:
   - katex.js
+  - js/pagefind-search.js
   - https://unpkg.com/katex@0/dist/katex.min.js
   - https://unpkg.com/katex@0/dist/contrib/auto-render.min.js
 
 plugins:
- - search
  - awesome-nav
  - glightbox
  #  - optimize
@@ -107,7 +106,8 @@ markdown_extensions:
   
 theme:
   language: zh
-  name: material  
+  name: material
+  custom_dir: overrides
   favicon: 文件/FreeODwiki2.png
   logo: 文件/FreeODwiki2.png
 
@@ -120,9 +120,6 @@ theme:
     - content.tooltips
     - content.footnote.tooltips
     - content.code.copy
-    - search.share
-    - search.suggest
-    - search.highlight
   
   palette:
 
@@ -223,6 +220,7 @@ DEFAULT_EXCLUDED_TOP_LEVEL = {
     "venv",
     "_pages_build",
     "build_pages.py",
+    "overrides",
     "requirements-pages.txt",
 }
 
@@ -456,19 +454,36 @@ def start_server(target_dir: str):
     )
 
 
-def compact_search_index(site_dir: Path) -> None:
-    """将 MkDocs 生成的 search_index.json 转为 UTF-8 原生编码（去掉 \\uXXXX 转义），大幅减小体积以符合 Cloudflare Pages 单文件 25 MiB 上限。"""
-    index_path = site_dir / "search" / "search_index.json"
-    if not index_path.exists():
-        return
-    before = index_path.stat().st_size
-    data = json.loads(index_path.read_text(encoding="utf-8"))
-    compacted = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
-    index_path.write_text(compacted, encoding="utf-8")
-    after = index_path.stat().st_size
-    print(
-        f"已优化 search_index.json：{before / 1048576:.2f} MiB -> {after / 1048576:.2f} MiB"
+def build_pagefind_index(site_dir: Path, capture_output: bool = False) -> bool:
+    """使用 Pagefind (Extended 中文分词版) 为静态站点生成按需分片加载的搜索索引。"""
+    args = [
+        sys.executable,
+        "-m",
+        "pagefind",
+        "--site",
+        str(site_dir),
+        "--exclude-selectors",
+        ".headerlink, script, style, .katex-mathml",
+        "--max-fragments",
+        "1000",
+        "--force-language",
+        "zh",
+    ]
+    print(f"开始构建 Pagefind 分片搜索索引：{' '.join(args)}...")
+    result = subprocess.run(
+        args,
+        capture_output=capture_output,
+        text=True,
     )
+    if result.returncode != 0:
+        print(f"Pagefind 索引构建失败({result.returncode})：")
+        if result.stdout:
+            print(result.stdout)
+        if result.stderr:
+            print(result.stderr)
+        return False
+    print("Pagefind 分片搜索索引构建成功")
+    return True
 
 
 def render_mkdocs_yml(site_url: str | None = None) -> str:
@@ -507,6 +522,15 @@ def build_site(
 
     with open(target_path / "mkdocs.yml", mode="w", encoding="utf-8") as f:
         f.write(render_mkdocs_yml(site_url))
+
+    overrides_src = source_path / "overrides"
+    if not overrides_src.exists():
+        overrides_src = ROOT / "overrides"
+    target_overrides_dir = target_path / "overrides"
+    if target_overrides_dir.exists():
+        rmtree_safe(target_overrides_dir)
+    if overrides_src.exists():
+        shutil.copytree(overrides_src, target_overrides_dir)
 
     if target_src_dir.exists():
         rmtree_safe(target_src_dir)
@@ -558,7 +582,17 @@ def build_site(
         os.chdir(prev_cwd)
 
     site_dir = target_path / "site"
-    compact_search_index(site_dir)
+    if debug:
+        print("...debug 模式跳过 Pagefind 索引构建")
+    else:
+        print()
+        if not build_pagefind_index(site_dir, capture_output=capture_output):
+            if not interactive or (
+                input("\nPagefind 索引构建失败，是否仍要启动服务器？(y/n): ")
+                .lower()
+                .startswith("n")
+            ):
+                sys.exit(4)
     return site_dir
 
 
