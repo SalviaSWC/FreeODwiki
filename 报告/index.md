@@ -100,3 +100,4 @@ description:
 - [鬼知道为什么没药效的，10mg IHCH-7113](./20261206_10mg_7113.md)
 - [有一点药效但不多的，15mg 3,4-MD-PCPy](./20261210_15mg_3,4-MD-PCPy.md)
 - [20261211_Memantine150mg_Alp2.8mg_Caffeine100mg](./20261211_Memantine150mg_Alp2.8mg_Caffeine100mg.md)
+- [我tm是什么现实的锚点吧tmd解离剂迷幻剂都tm没药效的，30mg 3,4-MD-PCPy](./20261213_30mg_3,4-MD-PCPy.md)
