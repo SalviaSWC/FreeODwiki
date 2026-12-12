@@ -14,7 +14,6 @@ details {
 
 
 /* 防止标题锚点后的 # 或 ¶ 被复制 */
-
 .md-typeset .headerlink {
     user-select: none;
 }
@@ -49,7 +48,6 @@ a.footnote-ref {
 
 
 /* 让透明图使用 MkDocs 的背景色，这样就不会叠在一起 */
-
 .off-glb {
     background: var(--md-default-bg-color);
 }
@@ -107,4 +105,9 @@ a.footnote-ref {
 
 [data-md-color-scheme="slate"] .formulae {
     filter: invert(1);
+}
+
+/* 对标记 .dark-adapt 的 SVG 图片，在深色模式下精确替换颜色 */
+[data-md-color-scheme="slate"] svg.dark-adapt path[fill="#000000"] {
+  fill: #ffffff !important;
 }
